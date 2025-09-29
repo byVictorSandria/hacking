@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Terminal - Confirmación</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { background:#000; color:#0f0; font-family: monospace; padding:20px; }
+    #screen { white-space: pre-wrap; line-height:1.2; font-size:16px; }
+    .blink { animation: blink 1s steps(2,start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    .bar { width:100%; background:#222; margin:8px 0; height:16px; }
+    .bar > i { display:block; height:100%; width:0%; background: linear-gradient(90deg,#0f0,#6f6); }
+    .center { max-width:720px; margin:0 auto; }
+  </style>
+</head>
+<body>
+  <div class="center">
+    <div id="screen"></div>
+    <div class="bar"><i id="progress"></i></div>
+  </div>
+
+<script>
+const lines = [
+  "Conexión establecida con: 192.168.0.42",
+  "Iniciando secuencia de acceso…",
+  "Escaneando puertos: 3/65535",
+  "Obteniendo token… ",
+  "Descifrando archivos…",
+  "Acceso concedido a: Ubicación en tiempo real",
+  "Acceso concedido a: archivos de whatsapp //+522321575586//",
+  "Acceso concedido a: Icloud ",
+  "Acceso concedido a: Crendeciales https://facebook.com/jatziry.torrescano",
+  "Acceso concedido a: Credenciales https://www.instagram.com/jatziry_torrescano?igsh=ZTRrb2N3M3luYWhi",
+  "Escaneando redes disponibles...",
+  "Abriendo puerto 4201...",
+  "Obteniendo lista de servicios...",
+  "Bypassing firewall ...",
+  "Extrayendo contactos ...",
+  "Copiando fotos ...",
+  "Buscando credenciales ...",
+  "Iniciando modulo de exploración...",
+    "Escaneando dispositivos cercanos...",
+    "Conectando a: device-1234 ...",
+    "Recuperando metadatos ...",
+    "Descifrando: ##### #####",
+    "Transferencia de archivos: 0/100%",
+    "Transferencia de archivos: 25/100%",
+    "Transferencia de archivos: 53/100%",
+    "Transferencia de archivos: 100/100%",
+    "Proceso finalizado. (ACCESS COMPLETED)",
+  "Fase final: generando reporte ...",
+  "Acceso concedido. ",
+  "Subiendo a servidor seguro… ",
+];
+
+const screen = document.getElementById('screen');
+let i = 0;
+
+function typeLine(text, cb) {
+  let j = 0;
+  const speed = 12 + Math.random()*30;
+  const interval = setInterval(() => {
+    screen.textContent += text[j] === undefined ? "" : text[j];
+    j++;
+    window.scrollTo(0,document.body.scrollHeight);
+    if (j >= text.length) {
+      clearInterval(interval);
+      screen.textContent += "\\n";
+      setTimeout(cb, 500 + Math.random()*700);
+    }
+  }, speed);
+}
+
+function run() {
+  if (i < lines.length) {
+    typeLine(lines[i], () => {
+      i++;
+      run();
+    });
+    // advance a fake progress bar a little
+    const p = document.getElementById('progress');
+    p.style.width = Math.min(100, (i / lines.length * 100)) + '%';
+  } else {
+    // final blinking cursor
+    screen.innerHTML += "\\n> <span class='blink'>_</span>";
+  }
+}
+
+run();
+</script>
+</body>
+</html>
